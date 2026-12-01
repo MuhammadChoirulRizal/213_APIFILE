@@ -21,3 +21,31 @@ function parseGenreIds(value) {
     return undefined;
 }
 
+async function getAll(req, res) {
+    try {
+        const komik = await Komik.findAll({
+            include: [
+                {
+                    model: Penulis,
+                    as: "penulis",
+                    attributes: ["id", "nama", "email"]
+                },
+                {
+                    model: Genre,
+                    as: "genre",
+                    through: {
+                        attributes: []
+                    }
+                }
+            ]
+        });
+
+        return res.status(200).json(komik);
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+}
+
